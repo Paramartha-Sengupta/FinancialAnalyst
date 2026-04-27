@@ -1,0 +1,68 @@
+Stock,ISIN,Sector,Source_Broker,Quantity,Avg_Cost,Current_Price,Current_Value,Invested_Value,PnL,PnL_Pct,Transfer_Notes
+Adani Enterprises,INE423A01024,Trading,INDmoney,5,2989.95,2287.60,11438.00,14949.75,-3511.75,-23.49,Will merge with Zerodha+Groww
+Adani Ports,INE742F01042,Logistics,INDmoney,10,1288.00,1585.10,15851.00,12880.00,2971.00,23.07,Standard transfer
+Axita Cotton,INE0C7901016,Textiles,INDmoney,110,16.15,8.23,905.30,1776.50,-871.20,-49.04,Illiquid - verify transfer
+Eternal,INE758T01015,IT,INDmoney,50,196.45,256.79,12839.50,9822.50,3017.00,30.72,Will merge with Zerodha+Groww
+Ganga Forging,INE0AOR01016,Engineering,INDmoney,100,8.60,2.88,288.00,860.00,-572.00,-66.51,Illiquid - verify
+Hyundai Motor India,INE0NSY01018,Auto,INDmoney,7,1960.00,1783.60,12485.20,13720.00,-1234.80,-9.00,Standard transfer
+ITC,INE154A01025,FMCG,INDmoney,30,350.00,301.60,9048.00,10500.00,-1452.00,-13.83,Standard transfer
+IRFC,INE053F07918,Financial Services,INDmoney,172,139.96,103.92,17874.24,24073.12,-6198.88,-25.75,Standard transfer
+JSW Infrastructure,INE880J01026,Infrastructure,INDmoney,10,247.50,279.03,2790.30,2475.00,315.30,12.74,Standard transfer
+Nestle India,INE239A01024,FMCG,INDmoney,8,1256.10,1421.30,11370.40,10048.80,1321.60,13.15,Standard transfer
+Nila Spaces,INE093R01011,Real Estate,INDmoney,100,8.50,13.13,1313.00,850.00,463.00,54.47,Small-cap - verify
+Rama Steel Tubes,INE602A01015,Metals,INDmoney,500,14.47,5.71,2855.00,7235.00,-4380.00,-60.54,Illiquid - verify
+Sarveshwar Foods,INE940H01014,FMCG,INDmoney,100,7.25,3.97,397.00,725.00,-328.00,-45.24,Illiquid - verify
+Tata Motors,INE155A01022,Auto,INDmoney,52,286.14,424.55,22076.60,14879.28,7197.32,48.37,Will merge with Zerodha TMCV
+Tata Motors PV,INE1TAE01010,Auto,INDmoney,52,632.44,350.50,18226.00,32886.88,-14660.88,-44.58,Will merge with Zerodha TMPV
+Tata Power,INE245A01021,Energy,INDmoney,20,453.15,435.00,8700.00,9063.00,-363.00,-4.01,Will merge with Zerodha
+Varun Beverages,INE200M01039,Consumer,INDmoney,10,595.30,490.45,4904.50,5953.00,-1048.50,-17.61,Standard transfer
+Adani Enterprises,INE423A01024,Trading,Zerodha,3,1785.35,2287.60,6862.80,5356.05,1506.75,28.13,Transfer - merges with INDmoney
+Adani Ports,INE742F01042,Logistics,Zerodha,2,813.85,1585.90,3171.80,1627.70,1544.10,94.86,Transfer
+Apollo Tyre,INE438A01022,Auto Ancillary,Zerodha,10,199.45,424.55,4245.50,1994.50,2251.00,112.86,Transfer
+Adani Wilmar (AWL),INE699H01024,FMCG,Zerodha,3,618.90,197.80,593.40,1856.70,-1263.30,-68.04,Transfer
+Balrampur Chini,INE119A01028,FMCG,Zerodha,3,421.00,516.10,1548.30,1263.00,285.30,22.59,Transfer
+Brightcom Group BCG-T,INE425B01027,Software,Zerodha,3,98.40,9.36,28.08,295.20,-267.12,-90.49,T2T segment - may not transfer
+Bharat Forge,INE465A01025,Engineering,Zerodha,3,684.00,1856.00,5568.00,2052.00,3516.00,171.35,Transfer
+Deepak Nitrite,INE288B01029,Chemicals,Zerodha,2,1979.90,1690.30,3380.60,3959.80,-579.20,-14.63,Transfer
+DLF,INE271C01023,Real Estate,Zerodha,9,372.45,587.25,5285.25,3352.05,1933.20,57.67,Transfer
+DMart,INE192R01011,Retail,Zerodha,3,4427.22,4446.15,13338.45,13281.65,56.80,0.43,Transfer
+Eternal,INE758T01015,IT,Zerodha,45,83.12,256.79,11555.55,3740.50,7815.05,208.93,Transfer - merges with INDmoney
+Hindustan Zinc,INE267A01025,Metals,Zerodha,5,277.15,588.85,2944.25,1385.75,1558.50,112.47,Transfer
+IOC,INE242A01010,Energy,Zerodha,6,85.30,143.47,860.82,511.80,349.02,68.19,Transfer
+IRCTC,INE335Y01020,IT,Zerodha,10,786.41,541.20,5412.00,7864.10,-2452.10,-31.18,Transfer
+Jio Financial Services,INE758E01017,Financial Services,Zerodha,3,114.94,245.75,737.25,344.83,392.43,113.80,Transfer - merges with Groww
+LatentView,INE0I7C01011,Software,Zerodha,4,505.68,289.15,1156.60,2022.70,-866.10,-42.82,Transfer
+Manali Petrochem,INE201A01024,Chemicals,Zerodha,15,128.33,52.95,794.25,1925.00,-1130.75,-58.74,Illiquid - verify
+MTAR Tech,INE864I01014,Defence,Zerodha,1,1755.05,5139.20,5139.20,1755.05,3384.15,192.82,Transfer
+Network18,INE870H01013,Media,Zerodha,3,73.19,34.24,102.72,219.55,-116.84,-53.21,Transfer
+NHPC,INE848E01016,Energy,Zerodha,50,31.90,80.66,4033.00,1595.00,2438.00,152.85,Transfer
+NMDC,INE584A01023,Metals,Zerodha,15,14.83,89.29,1339.35,222.41,1116.94,502.19,Transfer
+NSL Nispana,INE0NNS01018,Metals,Zerodha,5,59.67,40.99,204.95,298.34,-93.39,-31.30,Transfer
+Nykaa,INE388Y01029,IT,Zerodha,18,342.96,262.79,4730.22,6173.20,-1442.98,-23.37,Transfer
+ONGC,INE213A01029,Energy,Zerodha,10,163.25,284.80,2848.00,1632.50,1215.50,74.46,Transfer
+Paytm,INE982J01020,IT,Zerodha,8,1349.50,1147.35,9178.80,10796.00,-1617.20,-14.98,Transfer
+Piccadily Agro,INE546C01010,FMCG,Zerodha,5,46.40,628.30,3141.50,232.00,2909.50,1254.09,Transfer - huge gain
+Reliance,INE002A01018,Energy,Zerodha,6,1170.54,1327.80,7966.80,7023.23,943.57,13.44,Transfer
+RVNL,INE415G01027,Engineering,Zerodha,10,34.90,303.44,3034.40,349.00,2685.40,769.46,Transfer
+SAIL,INE114A01011,Metals,Zerodha,24,81.70,178.55,4285.20,1960.80,2324.40,118.54,Transfer
+Tata Power,INE245A01021,Energy,Zerodha,15,241.13,435.00,6525.00,3616.90,2908.10,80.40,Transfer - merges with INDmoney
+Tata Steel,INE081A01020,Metals,Zerodha,40,118.81,210.07,8402.80,4752.30,3650.50,76.82,Transfer
+Tata Motors CV (TMCV),INE1TAE01010,Auto,Zerodha,23,132.62,424.85,9771.55,3050.19,6721.36,220.36,Transfer - same ISIN as INDmoney TMPV
+Tata Motors PV (TMPV),INE155A01022,Auto,Zerodha,23,293.12,350.50,8061.50,6741.76,1319.74,19.58,Transfer - same ISIN as INDmoney Tata Motors
+TVS NCRPS,INE494B04019,Debt,Zerodha,8,0.00,10.15,81.20,0.00,81.20,0.00,DEBT - separate transfer process
+TVS Motor,INE494B01023,Auto Ancillary,Zerodha,2,983.55,3492.15,6984.30,1967.10,5017.20,255.06,Transfer
+V-Guard,INE951I01027,Consumer Durables,Zerodha,5,189.80,329.70,1648.50,949.00,699.50,73.71,Transfer
+Wipro,INE075A01022,Software,Zerodha,4,276.38,199.40,797.60,1105.50,-307.90,-27.85,Transfer
+Adani Enterprises,INE423A01024,Trading,Groww,5,2178.10,2287.60,11438.00,10890.50,547.50,5.03,Transfer - merges with INDmoney+Zerodha
+Ashnisha Industries,INE694W01024,Industrial,Groww,31,15.94,3.65,113.15,494.14,-380.99,-77.10,Penny stock - may not transfer
+Eternal,INE758T01015,IT,Groww,51,96.55,256.79,13096.29,4924.05,8172.24,165.96,Transfer - merges with INDmoney+Zerodha
+Gennex Laboratories,INE509C01026,Pharma,Groww,50,10.17,10.36,518.00,508.50,9.50,1.87,Transfer - illiquid
+HDFC Bank,INE040A01034,Financial Services,Groww,4,735.10,784.85,3139.40,2940.40,199.00,6.77,Transfer
+Hindustan Unilever,INE030A01027,FMCG,Groww,5,2554.26,2327.30,11636.50,12771.30,-1134.80,-8.89,Transfer
+IDFC First Bank,INE092T01019,Financial Services,Groww,20,85.91,67.23,1344.60,1718.20,-373.60,-21.74,Transfer
+Jio Financial Services,INE758E01017,Financial Services,Groww,50,208.50,245.73,12286.50,10425.00,1861.50,17.86,Transfer - merges with Zerodha
+Kwality Walls India,INE2KCE01013,FMCG,Groww,5,49.73,27.19,135.95,248.65,-112.70,-45.32,Transfer
+Rajnandini Metal,INE00KV01022,Metals,Groww,53,9.20,4.02,213.06,487.60,-274.54,-56.30,Illiquid - verify
+Suzlon Energy,INE040H01021,Energy,Groww,110,32.35,53.91,5930.10,3558.50,2371.60,66.65,Transfer
+Tata Chemicals,INE092A01019,Chemicals,Groww,1,977.00,693.25,693.25,977.00,-283.75,-29.04,Transfer
+Tata Consumer Products,INE192A01025,FMCG,Groww,2,1083.53,1174.00,2348.00,2167.06,180.94,8.35,Transfer

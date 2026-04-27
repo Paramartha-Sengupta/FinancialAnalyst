@@ -1,0 +1,51 @@
+Asset Class,Asset Type,Investment,Broker,Units,Avg Cost,Current Price,Invested (INR),Current Value (INR),P&L (INR),P&L %,% of Sub-Portfolio,Market Cap,Notes
+INDIAN STOCKS,STOCK,Tata Motors Ltd,Indmoney,52,286.14,424.55,14879.28,22076.60,7197.32,48.37%,14.40%,Large Cap,Top performer in IND stocks
+INDIAN STOCKS,STOCK,Adani Ports & SEZ Ltd,Indmoney,10,1288.00,1585.10,12880.00,15851.00,2971.00,23.07%,10.34%,Large Cap,Holding
+INDIAN STOCKS,STOCK,Eternal Ltd (Zomato),Indmoney,50,196.45,256.79,9822.50,12839.50,3017.00,30.72%,8.37%,Large Cap,Holding
+INDIAN STOCKS,STOCK,Hyundai Motor India Ltd,Indmoney,7,1960.00,1783.60,13720.00,12485.20,-1234.80,-9.00%,8.14%,Large Cap,Underperforming
+INDIAN STOCKS,STOCK,Nestle India Ltd,Indmoney,8,1256.10,1421.30,10048.80,11370.40,1321.60,13.15%,7.41%,Large Cap,Holding
+INDIAN STOCKS,STOCK,Adani Enterprises Ltd,Indmoney,5,2989.95,2287.60,14949.75,11438.00,-3511.75,-23.49%,7.46%,Large Cap,Underperforming
+INDIAN STOCKS,STOCK,ITC Ltd,Indmoney,30,350.00,301.60,10500.00,9048.00,-1452.00,-13.83%,5.90%,Large Cap,Underperforming
+INDIAN STOCKS,STOCK,Tata Power Co Ltd,Indmoney,20,453.15,435.00,9063.00,8700.00,-363.00,-4.01%,5.67%,Large Cap,Holding
+INDIAN STOCKS,STOCK,Varun Beverages Ltd,Indmoney,10,595.30,490.45,5953.00,4904.50,-1048.50,-17.61%,3.20%,Large Cap,Underperforming
+INDIAN STOCKS,STOCK,JSW Infrastructure Ltd,Indmoney,10,247.50,279.03,2475.00,2790.30,315.30,12.74%,1.82%,Mid Cap,Holding
+INDIAN STOCKS,STOCK,Rama Steel Tubes Ltd,Indmoney,500,14.47,5.71,7235.00,2855.00,-4380.00,-60.54%,1.86%,Small Cap,REVIEW - heavy loss
+INDIAN STOCKS,STOCK,Nila Spaces Ltd,Indmoney,100,8.50,13.13,850.00,1313.00,463.00,54.47%,0.86%,Small Cap,Holding
+INDIAN STOCKS,STOCK,Axita Cotton Ltd,Indmoney,110,16.15,8.23,1776.50,905.30,-871.20,-49.04%,0.59%,Small Cap,REVIEW - heavy loss
+INDIAN STOCKS,STOCK,Sarveshwar Foods Ltd,Indmoney,100,7.25,3.97,725.00,397.00,-328.00,-45.24%,0.26%,Small Cap,REVIEW - heavy loss
+INDIAN STOCKS,STOCK,Ganga Forging Ltd,Indmoney,100,8.60,2.88,860.00,288.00,-572.00,-66.51%,0.19%,Small Cap,REVIEW - heavy loss
+INDIAN STOCKS,STOCK,Indian Railway Finance Corp Ltd,Indmoney,172,139.96,103.92,24073.12,17874.24,-6198.88,-25.75%,11.65%,Large Cap,Underperforming
+INDIAN STOCKS,STOCK,Tata Motors Passenger Vehicles Ltd,Indmoney,52,632.44,350.50,32886.88,18226.00,-14660.88,-44.58%,11.88%,Large Cap,REVIEW - largest absolute loss
+,,,,,,,,,,,,,
+MUTUAL FUNDS,MF,DSP Midcap Fund Growth,Pratik Chakraborty,1042.23,94.03,149.25,97995.10,155556.99,57561.89,58.74%,9.09%,Mid Cap,Top MF performer
+MUTUAL FUNDS,MF,ABSL Multi-Cap Fund Regular Growth,Pratik Chakraborty,7659.89,12.79,19.54,97995.10,149674.26,51679.16,52.74%,8.74%,Multi Cap,Top performer
+MUTUAL FUNDS,MF,DSP Flexi Cap Fund Growth,Pratik Chakraborty,1432.77,67.70,99.99,96995.15,143266.97,46271.82,47.71%,8.37%,Flexi Cap,Top performer
+MUTUAL FUNDS,MF,Nippon India Small Cap - Direct Growth,Groww,743.62,172.79,191.24,128493.74,142213.16,13719.42,10.68%,8.31%,Small Cap,Holding
+MUTUAL FUNDS,MF,Axis Large Cap Fund Growth,Pratik Chakraborty,2212.14,46.11,58.10,101994.90,128525.33,26530.43,26.01%,7.51%,Large Cap,Holding
+MUTUAL FUNDS,MF,ICICI Pru Innovation Fund Direct Growth,Groww,6238.89,15.39,18.99,95995.20,118476.52,22481.32,23.42%,6.92%,Thematic,Holding
+MUTUAL FUNDS,MF,ICICI Pru Commodities Fund Direct Growth,Groww,2223.86,39.34,52.23,87495.79,116152.21,28656.42,32.75%,6.78%,Thematic,Holding
+MUTUAL FUNDS,MF,SBI Multicap Fund Regular Growth,Pratik Chakraborty,6319.96,12.97,16.66,81995.90,105293.06,23297.16,28.41%,6.15%,Multi Cap,Holding
+MUTUAL FUNDS,MF,ICICI Pru Value Fund Direct Plan Growth,INDmoney,189.10,425.68,513.09,80495.99,97025.32,16529.33,20.53%,5.67%,Value,Active SIP @ ₹10K/mo
+MUTUAL FUNDS,MF,HDFC Large and Mid Cap Fund Growth,Pratik Chakraborty,198.73,231.46,334.16,45997.70,66408.01,20410.31,44.37%,3.88%,Large & Mid,Holding
+MUTUAL FUNDS,MF,Nippon India Small Cap - Growth,Pratik Chakraborty,302.93,118.83,168.02,35998.20,50897.60,14899.40,41.39%,2.97%,Small Cap,Holding
+MUTUAL FUNDS,MF,Tata Small Cap Fund Direct Growth,Groww,964.32,43.55,39.05,41997.90,37652.45,-4345.45,-10.35%,2.20%,Small Cap,REVIEW - only MF in loss
+MUTUAL FUNDS,MF,Quant Small Cap Fund Direct Growth,Groww,682.70,257.79,273.11,175991.20,186451.31,10460.11,5.94%,10.89%,Small Cap,Underperforming peers
+MUTUAL FUNDS,MF,Quant Small Cap Fund Direct Growth (lot 2),Groww,129.54,247.02,273.11,31998.40,35378.50,3380.10,10.56%,2.07%,Small Cap,Underperforming peers
+MUTUAL FUNDS,MF,Motilal Oswal Midcap Direct Growth,INDmoney,96.08,104.07,104.78,9999.50,10066.97,67.47,0.67%,0.59%,Mid Cap,Recent buy
+MUTUAL FUNDS,MF,HDFC Balanced Advantage Fund Direct Growth,INDmoney,329.44,455.30,562.25,149992.50,185227.32,35234.82,23.49%,10.81%,Hybrid,Debt sleeve / strong
+,,,,,,,,,,,,,
+US STOCKS,US_STOCK,Nvidia Corporation,Indmoney,2.226,9056.06,19633.36,20159.38,43705.22,23545.84,116.80%,89.12%,Mega Cap,DOMINANT - concentration risk
+US STOCKS,US_STOCK,Alphabet Inc Class C,Indmoney,0.103,12476.84,31153.01,1280.17,3196.80,1916.63,149.72%,6.52%,Mega Cap,Strong performer
+US STOCKS,US_STOCK,"Apple, Inc.",Indmoney,0.084,16871.71,25552.50,1412.15,2138.82,726.68,51.46%,4.36%,Mega Cap,Holding
+,,,,,,,,,,,,,
+NON-MARKET,ESOPS_RSUS,Company RSUs (vested),—,—,—,—,0.00,2047131.83,2047131.83,—,38.86%,—,Cost basis = 0 (RSU)
+NON-MARKET,EPF,Employee Provident Fund,—,—,—,—,868504.00,868504.00,0.00,—,16.49%,—,Retirement
+NON-MARKET,PPF,Public Provident Fund,—,—,—,—,192367.00,192367.00,0.00,—,3.65%,—,Retirement
+NON-MARKET,GOLD,Physical Gold,—,—,—,—,71765.64,183708.00,111942.36,155.98%,3.49%,—,Hedge - massive outperformance
+NON-MARKET,VEHICLE,Vehicle,—,—,—,—,61596.00,61596.00,0.00,—,1.17%,—,Asset (depreciating)
+NON-MARKET,US_STOCK_WALLET,USD Wallet,—,—,—,—,38.65,38.65,0.00,—,0.00%,—,Idle USD
+NON-MARKET,SA,Savings Account,—,—,—,—,3.00,3.00,0.00,—,0.00%,—,Negligible
+,,,,,,,,,,,,,
+LIABILITY,CREDIT_CARD,ICICI Sapphiro •• 2002,—,—,—,—,—,8688.01,—,—,—,—,Due 2026-04-01
+,,,,,,,,,,,,,
+GRAND TOTAL,—,—,—,—,—,—,2751256.09,5267971.32,2516715.23,—,—,—,Net Worth: ₹52.59 L (after liab.)
