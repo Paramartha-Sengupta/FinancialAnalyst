@@ -1,7 +1,13 @@
+import os
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Optional
 from playwright.async_api import async_playwright, Page
+
+CHROMIUM_PATH = os.environ.get(
+    "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH",
+    "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+)
 
 
 @dataclass
@@ -32,7 +38,8 @@ class BaseScraper(ABC):
         async with async_playwright() as p:
             browser = await p.chromium.launch(
                 headless=True,
-                args=["--no-sandbox", "--disable-dev-shm-usage"],
+                executable_path=CHROMIUM_PATH,
+                args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"],
             )
             context = await browser.new_context(
                 user_agent=(
@@ -41,6 +48,7 @@ class BaseScraper(ABC):
                     "Mobile/15E148 Safari/604.1"
                 ),
                 viewport={"width": 390, "height": 844},
+                ignore_https_errors=True,
             )
             page = await context.new_page()
 

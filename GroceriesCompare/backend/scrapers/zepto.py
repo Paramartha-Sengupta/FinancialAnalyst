@@ -1,54 +1,90 @@
 import asyncio
+import httpx
 from playwright.async_api import Page
 from .base import BaseScraper, ScrapeResult, ScrapedItem
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15",
+    "Accept": "application/json",
+    "x-app-version": "14.4.3",
+    "x-platform": "web",
+}
 
 
 class ZeptoScraper(BaseScraper):
     platform_name = "Zepto"
-    base_url = "https://www.zeptonow.com"
+    base_url = "https://api.zeptonow.com"
+    _store_id: str = ""
 
     async def set_location(self, page: Page, pincode: str) -> None:
-        await page.goto(self.base_url, wait_until="domcontentloaded", timeout=30000)
-        await asyncio.sleep(2)
-        try:
-            pincode_input = page.locator("input[placeholder*='pincode'], input[placeholder*='Enter']")
-            await pincode_input.first.fill(pincode, timeout=5000)
-            await page.keyboard.press("Enter")
-            await asyncio.sleep(2)
-        except Exception:
-            pass
+        async with httpx.AsyncClient(verify=False, timeout=15) as client:
+            try:
+                r = await client.get(
+                    f"{self.base_url}/api/v1/store/nearest",
+                    params={"pincode": pincode},
+                    headers=HEADERS,
+                )
+                data = r.json()
+                store = data.get("store", {})
+                self._store_id = str(store.get("id", ""))
+            except Exception:
+                self._store_id = ""
 
     async def _scrape_query(self, page: Page, query: str) -> ScrapeResult:
+        async with httpx.AsyncClient(verify=False, timeout=20) as client:
+            try:
+                params = {"query": query, "pageNumber": 1, "pageSize": 5}
+                if self._store_id:
+                    params["storeId"] = self._store_id
+                r = await client.get(
+                    f"{self.base_url}/api/v1/search",
+                    params=params,
+                    headers=HEADERS,
+                )
+                if r.status_code != 200:
+                    return ScrapeResult(platform=self.platform_name, query=query,
+                                        error=f"HTTP {r.status_code}")
+                data = r.json()
+                sections = data.get("sections", [])
+                items = []
+                for section in sections:
+                    for product_info in section.get("items", []):
+                        product = product_info.get("product", product_info)
+                        try:
+                            name = product.get("name", "")
+                            price = float(product.get("discountedSellingPrice", product.get("sellingPrice", 0))) / 100
+                            unit = product.get("unitQuantity", product.get("quantity", ""))
+                            items.append(ScrapedItem(
+                                platform=self.platform_name, search_query=query,
+                                name=name, price=price, unit=str(unit),
+                            ))
+                        except Exception:
+                            continue
+                    if len(items) >= 5:
+                        break
+                return ScrapeResult(platform=self.platform_name, query=query, items=items[:5])
+            except Exception as e:
+                return await self._playwright_fallback(page, query, str(e))
+
+    async def _playwright_fallback(self, page: Page, query: str, api_error: str) -> ScrapeResult:
         try:
-            search_url = f"{self.base_url}/search?query={query.replace(' ', '%20')}"
-            await page.goto(search_url, wait_until="domcontentloaded", timeout=30000)
-            await asyncio.sleep(2)
-
-            items: list[ScrapedItem] = []
-            product_cards = page.locator("[data-testid*='product'], div[class*='product-card']")
-            count = min(await product_cards.count(), 5)
-
-            for i in range(count):
-                card = product_cards.nth(i)
+            await page.goto(
+                f"https://www.zeptonow.com/search?query={query.replace(' ', '%20')}",
+                wait_until="domcontentloaded", timeout=30000,
+            )
+            await asyncio.sleep(3)
+            items = []
+            cards = page.locator("div[data-testid='product-card'], div[class*='ProductCard']")
+            for i in range(min(await cards.count(), 5)):
+                card = cards.nth(i)
                 try:
-                    name = await card.locator("h3, h4, [class*='name'], [class*='title']").first.inner_text(timeout=2000)
+                    name = await card.locator("h5, [class*='name']").first.inner_text(timeout=2000)
                     price_text = await card.locator("[class*='price'], [class*='Price']").first.inner_text(timeout=2000)
                     price = float("".join(c for c in price_text if c.isdigit() or c == "."))
-                    unit = ""
-                    try:
-                        unit = await card.locator("[class*='weight'], [class*='quantity']").first.inner_text(timeout=1000)
-                    except Exception:
-                        pass
-                    items.append(ScrapedItem(
-                        platform=self.platform_name,
-                        search_query=query,
-                        name=name.strip(),
-                        price=price,
-                        unit=unit.strip(),
-                    ))
+                    items.append(ScrapedItem(platform=self.platform_name, search_query=query, name=name.strip(), price=price, unit=""))
                 except Exception:
                     continue
-
-            return ScrapeResult(platform=self.platform_name, query=query, items=items)
-        except Exception as e:
-            return ScrapeResult(platform=self.platform_name, query=query, error=str(e))
+            return ScrapeResult(platform=self.platform_name, query=query, items=items,
+                                error=f"API failed ({api_error}), used Playwright")
+        except Exception as e2:
+            return ScrapeResult(platform=self.platform_name, query=query, error=str(e2))

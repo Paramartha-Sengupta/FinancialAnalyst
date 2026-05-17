@@ -1,82 +1,90 @@
 import asyncio
+import httpx
 from playwright.async_api import Page
 from .base import BaseScraper, ScrapeResult, ScrapedItem
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+    "app_client": "consumer",
+    "app_version": "3.0",
+    "web-version": "3.0",
+    "Accept": "application/json",
+}
 
 
 class BlinkitScraper(BaseScraper):
     platform_name = "Blinkit"
     base_url = "https://blinkit.com"
+    _lat: str = ""
+    _lng: str = ""
 
     async def set_location(self, page: Page, pincode: str) -> None:
-        await page.goto(self.base_url, wait_until="domcontentloaded", timeout=30000)
-        await asyncio.sleep(2)
-
-        try:
-            # Accept cookies / dismiss any overlay
-            dismiss = page.locator("button:has-text('Allow'), button:has-text('Ok'), button:has-text('Close')")
-            if await dismiss.count() > 0:
-                await dismiss.first.click(timeout=3000)
-        except Exception:
-            pass
-
-        try:
-            loc_btn = page.locator("[data-testid='location-btn'], .locate-me, button:has-text('Detect')")
-            await loc_btn.first.click(timeout=5000)
-        except Exception:
-            pass
-
-        try:
-            pincode_input = page.locator("input[placeholder*='pincode'], input[placeholder*='Enter your'], input[type='tel']")
-            await pincode_input.first.fill(pincode, timeout=5000)
-            await page.keyboard.press("Enter")
-            await asyncio.sleep(2)
-        except Exception:
-            pass
+        # Resolve pincode → lat/lng via Blinkit's own endpoint
+        async with httpx.AsyncClient(verify=False, timeout=15) as client:
+            try:
+                r = await client.get(
+                    "https://blinkit.com/v1/location/coordinates",
+                    params={"address": pincode},
+                    headers=HEADERS,
+                )
+                data = r.json()
+                self._lat = str(data.get("lat", "17.3850"))
+                self._lng = str(data.get("lng", "78.4867"))
+            except Exception:
+                # Default: Hyderabad centre
+                self._lat, self._lng = "17.3850", "78.4867"
 
     async def _scrape_query(self, page: Page, query: str) -> ScrapeResult:
-        try:
-            search_url = f"{self.base_url}/search?q={query.replace(' ', '%20')}"
-            await page.goto(search_url, wait_until="domcontentloaded", timeout=30000)
-            await asyncio.sleep(2)
-
-            items: list[ScrapedItem] = []
-
-            product_cards = page.locator(
-                ".product-card, [data-testid='product-card'], .ProductCard, div[class*='product']"
-            )
-            count = min(await product_cards.count(), 5)
-
-            for i in range(count):
-                card = product_cards.nth(i)
-                try:
-                    name = await card.locator(
-                        ".product-name, [class*='Name'], [class*='name'], h3, h4"
-                    ).first.inner_text(timeout=2000)
-
-                    price_text = await card.locator(
-                        "[class*='price'], [class*='Price'], .final-price"
-                    ).first.inner_text(timeout=2000)
-                    price = float("".join(c for c in price_text if c.isdigit() or c == "."))
-
-                    unit = ""
+        async with httpx.AsyncClient(verify=False, timeout=20) as client:
+            try:
+                r = await client.get(
+                    "https://blinkit.com/v6/search/products",
+                    params={"q": query, "start": 0, "size": 5},
+                    headers={
+                        **HEADERS,
+                        "lat": self._lat,
+                        "lon": self._lng,
+                    },
+                )
+                if r.status_code != 200:
+                    return ScrapeResult(platform=self.platform_name, query=query,
+                                        error=f"HTTP {r.status_code}")
+                products = r.json().get("products", {}).get("objects", [])
+                items = []
+                for p in products[:5]:
                     try:
-                        unit = await card.locator(
-                            "[class*='weight'], [class*='unit'], [class*='quantity']"
-                        ).first.inner_text(timeout=1000)
+                        name = p.get("name", "")
+                        price = float(p.get("price", 0)) / 100  # paise → rupees
+                        unit = p.get("unit", "")
+                        items.append(ScrapedItem(
+                            platform=self.platform_name, search_query=query,
+                            name=name, price=price, unit=unit,
+                        ))
                     except Exception:
-                        pass
+                        continue
+                return ScrapeResult(platform=self.platform_name, query=query, items=items)
+            except Exception as e:
+                return await self._playwright_fallback(page, query, str(e))
 
-                    items.append(ScrapedItem(
-                        platform=self.platform_name,
-                        search_query=query,
-                        name=name.strip(),
-                        price=price,
-                        unit=unit.strip(),
-                    ))
+    async def _playwright_fallback(self, page: Page, query: str, api_error: str) -> ScrapeResult:
+        try:
+            await page.goto(
+                f"{self.base_url}/s/?q={query.replace(' ', '%20')}",
+                wait_until="domcontentloaded", timeout=30000,
+            )
+            await asyncio.sleep(3)
+            items = []
+            cards = page.locator("[class*='Product__UpdatedPlpProductCard'], div[class*='plp-product']")
+            for i in range(min(await cards.count(), 5)):
+                card = cards.nth(i)
+                try:
+                    name = await card.locator("[class*='Product__name'], [class*='product-name']").first.inner_text(timeout=2000)
+                    price_text = await card.locator("[class*='Price'], [class*='price']").first.inner_text(timeout=2000)
+                    price = float("".join(c for c in price_text if c.isdigit() or c == "."))
+                    items.append(ScrapedItem(platform=self.platform_name, search_query=query, name=name.strip(), price=price, unit=""))
                 except Exception:
                     continue
-
-            return ScrapeResult(platform=self.platform_name, query=query, items=items)
-
-        except Exception as e:
-            return ScrapeResult(platform=self.platform_name, query=query, error=str(e))
+            return ScrapeResult(platform=self.platform_name, query=query, items=items,
+                                error=f"API failed ({api_error}), used Playwright")
+        except Exception as e2:
+            return ScrapeResult(platform=self.platform_name, query=query, error=str(e2))
