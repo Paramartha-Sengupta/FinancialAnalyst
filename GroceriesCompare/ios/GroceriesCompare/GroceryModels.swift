@@ -1,4 +1,7 @@
 import Foundation
+import SwiftUI
+
+// MARK: - Network models
 
 struct CompareRequest: Encodable {
     let grocery_list: String
@@ -47,20 +50,37 @@ struct JobStatusResponse: Decodable {
     let error: String?
 }
 
-let platformColors: [String: String] = [
-    "Blinkit": "#F7C900",
-    "Zepto": "#8B2FC9",
-    "BigBasket": "#84C225",
-    "Instamart": "#FC8019",
-    "AmazonFresh": "#146EB4",
-    "Flipkart Minutes": "#2874F0",
+// MARK: - Platform metadata
+
+let platformColors: [String: Color] = [
+    "Blinkit":          Color(hex: "#F7C900"),
+    "Zepto":            Color(hex: "#8B2FC9"),
+    "BigBasket":        Color(hex: "#84C225"),
+    "Instamart":        Color(hex: "#FC8019"),
+    "AmazonFresh":      Color(hex: "#146EB4"),
+    "Flipkart Minutes": Color(hex: "#2874F0"),
 ]
 
 let platformIcons: [String: String] = [
-    "Blinkit": "bolt.fill",
-    "Zepto": "hare.fill",
-    "BigBasket": "basket.fill",
-    "Instamart": "flame.fill",
-    "AmazonFresh": "leaf.fill",
+    "Blinkit":          "bolt.fill",
+    "Zepto":            "hare.fill",
+    "BigBasket":        "basket.fill",
+    "Instamart":        "flame.fill",
+    "AmazonFresh":      "leaf.fill",
     "Flipkart Minutes": "clock.fill",
 ]
+
+// MARK: - Color helper
+
+extension Color {
+    init(hex: String) {
+        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
+        var int: UInt64 = 0
+        Scanner(string: hex).scanHexInt64(&int)
+        self.init(
+            red:   Double((int >> 16) & 0xFF) / 255,
+            green: Double((int >> 8)  & 0xFF) / 255,
+            blue:  Double(int & 0xFF)          / 255
+        )
+    }
+}
